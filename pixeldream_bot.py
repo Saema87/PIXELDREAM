@@ -8,6 +8,8 @@ Powered by Pollinations.ai — no paid API needed.
 """
 
 import logging
+import os
+import sys
 import requests
 import urllib.parse
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
@@ -17,8 +19,14 @@ from telegram.ext import (
 )
 
 # ─── CONFIG ────────────────────────────────────────────
-BOT_TOKEN = "8642659318:AAG7a56pXOoc756YRS_Nrl6802htipn3otA"   # From @BotFather
-CHANNEL   = "@AI_Newz_Hub"          # Your channel name (for footer)
+# Railway: set BOT_TOKEN in your Railway environment variables
+# Local:   replace the string below with your token
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "YOUR_BOT_TOKEN_HERE")
+CHANNEL   = os.environ.get("CHANNEL", "@AI_Newz_Hub")
+
+if not BOT_TOKEN or BOT_TOKEN == "YOUR_BOT_TOKEN_HERE":
+    print("❌ ERROR: BOT_TOKEN not set! Add it in Railway environment variables.")
+    sys.exit(1)
 # ───────────────────────────────────────────────────────
 
 logging.basicConfig(
